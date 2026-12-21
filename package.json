@@ -1,0 +1,38 @@
+{
+  "name": "noel-2026",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "essai": "vite --mode essai --host",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "garde": "node scripts/garde-spoilers.mjs",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "poids": "node scripts/poids.mjs",
+    "e2e": "node e2e/pli1.mjs",
+    "cuire": "node e2e/cuire.mjs",
+    "mesurer": "vite build && node e2e/mesure-prod.mjs dist",
+    "prepare": "git config core.hooksPath .githooks || exit 0"
+  },
+  "dependencies": {
+    "@fontsource/grenze": "^5.3.1",
+    "@fontsource/skranji": "^5.3.1",
+    "gsap": "^3.15.1",
+    "three": "^0.187.0",
+    "three-mesh-bvh": "^0.10.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/three": "^0.187.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

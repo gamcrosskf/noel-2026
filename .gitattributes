@@ -1,0 +1,4 @@
+# Sans cela, Windows convertit les fins de ligne et casse le crochet git.
+* text=auto eol=lf
+*.png binary
+*.jpg binary

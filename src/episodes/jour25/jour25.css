@@ -1,0 +1,23 @@
+/* Pli 5 : équivalents clavier, visibles seulement au focus */
+#pli5-clavier button { position: fixed; left: 20px; top: 50%; opacity: 0; pointer-events: none; z-index: 3; }
+#pli5-clavier button:focus-visible { opacity: 1; pointer-events: auto; }
+
+/* « Revoir la nuit » : discret, en bas au centre */
+#pli5-revoir { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); translate: -50% 0; z-index: 2; font-size: 16px; padding: 10px 16px 12px; background: var(--encre); box-shadow: 0 4px 0 #0b0e26; opacity: .82; }
+#pli5-revoir[hidden] { display: none; }
+#pli5-revoir:hover { opacity: 1; }
+
+/* Lecteur d'écran : le message existe en vrai texte */
+.pli5-lecteur { position: fixed; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* La buée sur le globe */
+#pli5-buee { position: fixed; left: 0; top: 0; border-radius: 50%; z-index: 1; cursor: pointer; touch-action: none; opacity: 0; transition: opacity 1.4s; }
+#pli5-buee.la { opacity: 1; }
+#pli5-grand { position: fixed; inset: 0; display: grid; place-items: center; z-index: 4; background: #161c4600; transition: background .4s; padding: 24px; }
+#pli5-grand[hidden] { display: none; }
+#pli5-grand.la { background: #161c46b8; }
+#pli5-grand div { max-width: 560px; padding: 30px 32px 28px; border-radius: 34px 26px 38px 24px / 28px 36px 24px 34px; background: radial-gradient(ellipse at 40% 30%, #ffffffd9, #dfe8f6c4 70%, #c6d2ea99); color: var(--encre); box-shadow: 0 0 60px #a6ebe655; transform: scale(.6) rotate(-3deg); opacity: 0; transition: transform .5s cubic-bezier(.2, 1.6, .4, 1), opacity .3s; }
+#pli5-grand.la div { transform: rotate(-1deg); opacity: 1; }
+#pli5-grand p { font-size: clamp(21px, 5.2vw, 28px); line-height: 1.25; }
+#pli5-grand p + p { margin-top: 12px; }
+@media (prefers-reduced-motion: reduce) { #pli5-buee, #pli5-grand, #pli5-grand div { transition: none; } }

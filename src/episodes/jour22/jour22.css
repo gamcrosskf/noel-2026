@@ -1,0 +1,5 @@
+/* Pli 2 : équivalents clavier du siphon, visibles seulement quand ils ont le focus */
+#siphon-clavier button { position: fixed; left: max(20px, env(safe-area-inset-left)); top: 42%; opacity: 0; pointer-events: none; z-index: 3; }
+#siphon-clavier button:focus-visible { opacity: 1; pointer-events: auto; }
+#siphon-clavier[hidden] { display: none; }
+@media (max-width: 820px), (max-aspect-ratio: 85/100) { #siphon-clavier button { left: 50%; translate: -50% 0; top: 30%; } }

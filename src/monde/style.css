@@ -1,0 +1,37 @@
+@font-face { font-family: Skranji; font-weight: 700; font-display: block; src: url('@fontsource/skranji/files/skranji-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: Grenze; font-weight: 600; font-display: block; src: url('@fontsource/grenze/files/grenze-latin-600-normal.woff2') format('woff2'); }
+:root { --encre: #161c46; --prune: #43285f; --airelle: #b8283a; --flamme: #ffc152; --neige: #fff0de; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--encre); color: var(--neige); font: 600 20px/1.22 Grenze, serif; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+
+/* Titre : lettres découpées, posées de travers, pas un texte centré avec ombre floue */
+#titre { position: fixed; left: max(26px, env(safe-area-inset-left)); bottom: max(22px, env(safe-area-inset-bottom)); font: 700 clamp(30px, 4.1vw, 60px)/.84 Skranji, serif; pointer-events: none; transform: rotate(-3.5deg); transform-origin: 0 100%; }
+#titre span { display: block; width: max-content; color: var(--neige); -webkit-text-stroke: .17em var(--encre); paint-order: stroke fill; filter: drop-shadow(0 .075em 0 var(--encre)); }
+#titre span + span { margin-left: .62em; color: var(--flamme); }
+
+/* Bulle de Bella : papier découpé, coins tous différents */
+#bubble { position: fixed; left: 0; top: 0; max-width: min(290px, 74vw); pointer-events: none; z-index: 2; }
+#bubble p { position: relative; padding: 11px 18px 13px; color: var(--encre); background: var(--neige); border-radius: 21px 15px 24px 13px / 16px 23px 14px 21px; box-shadow: 0 5px 0 var(--prune); transform: scale(0) rotate(-9deg); transform-origin: -16px 60%; transition: transform .16s cubic-bezier(.6, 0, .9, .4); }
+#bubble.on p { transform: rotate(-1.4deg); transition: transform .46s cubic-bezier(.2, 1.9, .4, 1); }
+#bubble p::before { content: ''; position: absolute; left: -15px; top: 46%; width: 24px; height: 22px; background: var(--neige); clip-path: polygon(0 62%, 100% 0, 88% 100%); }
+#bubble.bas p { transform-origin: var(--tail, 40px) -14px; }
+#bubble.bas p::before { left: calc(var(--tail, 40px) - 12px); top: -14px; clip-path: polygon(48% 0, 100% 90%, 0 80%); }
+
+#son { position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); width: 56px; height: 56px; padding: 0; border: 0; background: none; cursor: pointer; transition: transform .3s cubic-bezier(.2, 2, .4, 1); }
+#son svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 3px 0 var(--encre)); transform: rotate(8deg); }
+#son .c, #son .b { fill: var(--flamme); stroke: var(--encre); stroke-width: 3.5; paint-order: stroke; stroke-linejoin: round; } #son .b { fill: var(--airelle); }
+#son .x { stroke: var(--neige); stroke-width: 5; stroke-linecap: round; opacity: 0; } #son[aria-pressed=false] .x { opacity: 1; } #son[aria-pressed=false] .c, #son[aria-pressed=false] .b { fill: #8a84a8; }
+#son:hover { transform: rotate(-10deg) scale(1.08); } #son:active { transform: scale(.88); } #son:focus-visible { outline: 3px solid var(--flamme); outline-offset: 4px; border-radius: 18px; }
+
+#voile { position: fixed; inset: 0; display: grid; place-items: center; background: var(--encre); transition: opacity .7s, visibility 0s .7s; z-index: 3; }
+#voile svg { width: 92px; fill: var(--flamme); overflow: visible; } #voile ellipse { animation: pose 1.5s infinite both; transform-box: fill-box; transform-origin: center; }
+#voile ellipse:nth-child(2) { animation-delay: .12s; } #voile ellipse:nth-child(3) { animation-delay: .2s; } #voile ellipse:nth-child(4) { animation-delay: .28s; } #voile ellipse:nth-child(5) { animation-delay: .36s; }
+@keyframes pose { 0%, 100% { transform: scale(.82); opacity: .35; } 35% { transform: scale(1); opacity: 1; } }
+.pret #voile { opacity: 0; visibility: hidden; }
+#secours { position: fixed; inset: auto 24px 40%; text-align: center; z-index: 4; }
+@media (max-width: 640px) { #titre { font-size: 33px; left: 18px; } #bubble { font-size: 19px; } }
+@media (prefers-reduced-motion: reduce) { #bubble p, #son, #voile ellipse { transition: none; animation: none; } }
+#bubble.haut p { transform-origin: var(--tail, 40px) calc(100% + 14px); }
+#bubble.haut p::before { left: calc(var(--tail, 40px) - 12px); top: auto; bottom: -14px; clip-path: polygon(0 10%, 100% 20%, 52% 100%); }
+.perdu #titre { inset: 24% 0 auto; width: max-content; margin: auto; } .perdu #son, .perdu #scene { display: none; } #secours { font-size: 24px; }

@@ -1,0 +1,91 @@
+/* ── Pli 3 : le rouleau de papier qui sort de la platine */
+#p3 {
+  --poignee: 50px; --ecart: 8px; --ligne: 41px; --encre-p: #241a3e;
+  position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 1;
+  width: min(700px, calc(100vw - 12px)); transform: translate(-50%, 130%) rotate(.6deg);
+  transition: transform .75s cubic-bezier(.2, 1.35, .4, 1); touch-action: none; user-select: none;
+}
+#p3.la { transform: translate(-50%, 0) rotate(.6deg); }
+#p3 .fente {
+  position: relative; height: 22px; margin: 0 -6px; z-index: 1; background: #7a4a4c; border: 4px solid var(--encre);
+  border-radius: 14px 18px 10px 12px / 12px 14px 9px 10px; box-shadow: inset 0 4px 0 #a8604a, inset 0 -5px 0 #54304a, 0 4px 0 var(--encre);
+}
+#p3 .fente::before, #p3 .fente::after { content: ''; position: absolute; top: 3px; width: 9px; height: 9px; border-radius: 50%; background: #e0932f; box-shadow: inset 0 2px 0 #ffcf7a; }
+#p3 .fente::before { left: 12px; } #p3 .fente::after { right: 12px; }
+#p3 .feuille {
+  position: relative; margin: -6px 10px 0; padding: 14px 22px 10px; color: var(--encre-p);
+  background:
+    radial-gradient(circle at 9px 50%, #2b2050 0 3.5px, transparent 4.5px) 0 0 / 18px 22px repeat-y,
+    radial-gradient(circle at 9px 50%, #2b2050 0 3.5px, transparent 4.5px) right 0 top 0 / 18px 22px repeat-y,
+    linear-gradient(#fff6e6, #f8e6c8);
+  border: 3px solid var(--encre); border-top: 0; border-radius: 0 0 16px 22px / 0 0 12px 18px;
+  box-shadow: 0 6px 0 var(--encre), inset 0 10px 10px -8px #6b4a3a88;
+}
+#p3 .feuille::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .35; border-radius: inherit;
+  background: repeating-linear-gradient(97deg, transparent 0 13px, #e8cfa8 13px 14px), repeating-linear-gradient(3deg, transparent 0 23px, #ecd6b4 23px 24px); mix-blend-mode: multiply; }
+#p3 .grille { position: relative; }
+#p3 .ligne { position: relative; display: grid; grid-template-columns: var(--poignee) 1fr; gap: var(--ecart); align-items: center; height: var(--ligne); border-bottom: 2px dashed #d8bf9c; }
+#p3 .ligne.socle { height: calc(var(--ligne) - 6px); }
+#p3 .ligne.resultat { height: calc(var(--ligne) - 2px); border-bottom: 0; margin-top: 4px; }
+#p3 .ligne.modele { height: 30px; border: 0; }
+#p3 .piste { position: relative; height: 100%; overflow: hidden; cursor: grab; touch-action: none; border-radius: 8px; outline: none;
+  background: linear-gradient(90deg, transparent calc(100% - 1.5px), #e2c9a4 0) 0 0 / calc(100% / 16) 100%; }
+#p3 .piste:active { cursor: grabbing; }
+#p3 .piste:focus-visible { box-shadow: 0 0 0 3px var(--flamme), 0 0 0 6px var(--encre); }
+#p3 .socle .piste { cursor: not-allowed; }
+#p3 .bande { position: absolute; left: 0; top: 0; bottom: 0; width: 300%; display: flex; will-change: transform; }
+#p3 .case { flex: 0 0 calc(100% / 48); display: grid; place-items: center; }
+#p3 .dent { width: min(72%, 22px); aspect-ratio: 1 / 1.08; background: var(--encre-p); border-radius: 47% 53% 41% 59% / 55% 44% 56% 45%; transform: rotate(var(--r, 0deg)); box-shadow: inset -2px -3px 0 #00000055, inset 2px 2px 0 #ffffff22; }
+#p3 .socle .dent { border-radius: 50%; background: radial-gradient(circle at 35% 30%, #c98a5a 0 22%, #6b3f2a 60%); border: 2px solid var(--encre-p); }
+#p3 .souleve .dent { background: transparent; border: 2.5px dashed var(--encre-p); box-shadow: none; opacity: .55; }
+#p3 .souleve .piste { background-color: #f0e0c4; background-image: linear-gradient(90deg, transparent calc(100% - 1.5px), #e2c9a4 0), repeating-linear-gradient(-45deg, transparent 0 6px, #e6d0ad 6px 8px); background-size: calc(100% / 16) 100%, auto; }
+#p3 .poignee { position: relative; width: var(--poignee); height: calc(var(--ligne) - 4px); padding: 0; border: 3px solid var(--encre); border-radius: 15px 12px 16px 11px / 12px 15px 11px 14px; background: var(--c);
+  box-shadow: inset 0 4px 0 #ffffff44, 0 4px 0 var(--encre); cursor: pointer; transition: transform .35s cubic-bezier(.2, 2, .4, 1), box-shadow .2s; }
+#p3 .poignee svg { width: 72%; height: 72%; margin: auto; display: block; overflow: visible; }
+#p3 .poignee .i-plein { fill: #fff0de; stroke: var(--encre); stroke-width: 2.2; paint-order: stroke; }
+#p3 .poignee .i-trait { fill: none; stroke: var(--c); stroke-width: 2.4; stroke-linecap: round; }
+#p3 .poignee[aria-pressed='true'] { transform: translateY(-5px) rotate(-6deg); box-shadow: inset 0 4px 0 #ffffff44, 0 9px 0 var(--encre); }
+#p3 .poignee[aria-pressed='true']::after { content: ''; position: absolute; left: 50%; bottom: -15px; width: 60%; height: 4px; translate: -50% 0; border-radius: 4px; background: #24183e55; }
+#p3 .poignee:hover { transform: rotate(-4deg) scale(1.05); }
+#p3 .poignee:active { transform: scale(.9); }
+#p3 .poignee:focus-visible { outline: 4px solid var(--flamme); outline-offset: 2px; }
+#p3 .rivet { width: var(--poignee); height: 34px; display: grid; place-items: center; }
+#p3 .rivet svg { width: 30px; height: 30px; }
+#p3 .rivet .i-plein { fill: #c98a5a; stroke: var(--encre); stroke-width: 3; }
+#p3 .rivet .i-trait { fill: none; stroke: #ffd9a0; stroke-width: 3; stroke-linecap: round; }
+#p3 .encrier { width: var(--poignee); display: grid; place-items: center; font: 700 26px/1 Skranji, serif; color: var(--encre-p); }
+#p3 .resultats, #p3 .etoiles { display: grid; grid-template-columns: repeat(16, 1fr); height: 100%; align-items: center; justify-items: center; }
+#p3 .resultats svg { width: min(92%, 32px); height: auto; overflow: visible; }
+#p3 .r-vide { fill: none; stroke: var(--encre-p); stroke-width: 2.6; stroke-dasharray: 4 3; }
+#p3 .r-etoile { fill: var(--flamme); stroke: var(--encre-p); stroke-width: 2.6; stroke-linejoin: round; }
+#p3 .r-pate { fill: var(--encre-p); }
+#p3 .r-baton { stroke: #fff0de; stroke-width: 2.8; stroke-linecap: round; }
+#p3 .modele .etoiles { background: #e0932f; border: 3px solid var(--encre); border-radius: 9px 7px 10px 6px; box-shadow: inset 0 3px 0 #ffcf7a, inset 0 -3px 0 #b3632a; height: 26px; }
+#p3 .modele svg { width: min(70%, 17px); height: auto; }
+#p3 .modele path { fill: #fff0de; stroke: #8a4a2a; stroke-width: 3; }
+#p3 .modele .encrier svg { width: 26px; }
+#p3 .voie { position: absolute; top: -6px; bottom: 34px; left: calc(var(--poignee) + var(--ecart)); right: 0; pointer-events: none; }
+#p3 .curseur { position: absolute; top: 0; bottom: 0; left: 0; width: calc(100% / 16); transform: translateX(calc(var(--u, 0) * 100%)); border-radius: 10px;
+  background: linear-gradient(#ffc15200, #ffc15255 20%, #ffc15266 80%, #ffc15200); box-shadow: inset 2px 0 0 #e0932f66, inset -2px 0 0 #e0932f66; }
+#p3 .curseur[hidden] { display: none; }
+#p3.fini .curseur { display: none; }
+#p3-clavier button { position: fixed; left: 20px; top: 40%; z-index: 3; opacity: 0; pointer-events: none; }
+#p3-clavier button:focus-visible { opacity: 1; pointer-events: auto; }
+
+/* projecteur des danseurs */
+#p3-projo { position: fixed; inset: 0; z-index: 2; pointer-events: auto; touch-action: none; cursor: grab; opacity: 0; transition: opacity .6s;
+  background: radial-gradient(circle var(--rr, 160px) at var(--x, 50%) var(--y, 50%), #0000 0 70%, #0b0e26cc 100%); }
+#p3-projo.la { opacity: 1; }
+#p3-projo .fleche { position: absolute; left: var(--x); top: var(--y); translate: -50% 0; display: grid; justify-items: center; gap: 2px; pointer-events: none; animation: p3-monte 1.3s cubic-bezier(.3, 0, .3, 1) infinite; }
+#p3-projo .fleche b { width: 26px; height: 26px; border-left: 6px solid var(--flamme); border-top: 6px solid var(--flamme); rotate: 45deg; border-radius: 4px 0 0 0; filter: drop-shadow(0 3px 0 var(--encre)); }
+#p3-projo .fleche b + b { opacity: .55; margin-top: -10px; }
+#p3-projo p { position: absolute; left: var(--x); top: var(--y); translate: -50% 0; margin-top: 74px; width: max-content; font: 700 22px/1 Skranji, serif; color: var(--neige); -webkit-text-stroke: 6px var(--encre); paint-order: stroke fill; }
+@keyframes p3-monte { 0% { transform: translateY(40px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-30px); opacity: 0; } }
+
+@media (max-width: 820px), (max-aspect-ratio: 85/100) {
+  #p3 { --poignee: 42px; --ecart: 5px; --ligne: 46px; bottom: calc(max(10px, env(safe-area-inset-bottom)) + 66px); }
+  #p3 .feuille { margin: -6px 4px 0; padding: 10px 16px 8px; }
+  #p3 .poignee { border-width: 2.5px; }
+  body.p3-papier #aide { bottom: calc(var(--p3-h, 300px) + 80px); }
+}
+@media (prefers-reduced-motion: reduce) { #p3, #p3 *, #p3-projo, #p3-projo * { transition: none !important; animation: none !important; } }

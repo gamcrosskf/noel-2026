@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-apercu/
+captures/
+*.local
+# Tout ce qui raconte la suite reste hors du dépôt public :
+# notes de conception, solutions, épisodes à venir, message final.
+prive/
