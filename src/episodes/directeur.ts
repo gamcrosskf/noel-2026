@@ -38,9 +38,19 @@ export async function diriger(o: Options): Promise<void> {
   const bReculer = elem<HTMLButtonElement>('<button type="button" id="reculer" class="planchette" hidden aria-label="Reculer, revenir à la boîte">← Reculer</button>');
   const bEmploi = elem<HTMLButtonElement>('<button type="button" id="emploi" hidden aria-label="Relire le mode d’emploi"><span aria-hidden="true">?</span></button>');
   document.body.append(bReculer, bEmploi);
-  bEmploi.addEventListener('click', () => { if (actif === null) return; m.sfx.start(); m.sfx.tick(); relireConsigne(actif, m.calme); });
-  // Le bouton n'apparaît qu'une fois le mode d'emploi lu une première fois.
-  m.crochets.image = (dt, t) => { bEmploi.hidden = actif === null || bReculer.hidden || !aUneConsigne(actif); for (const f of images) f(dt, t); };
+  /** Sur la colline, tant que le premier pli n'est pas fini, le « ? » relit le mode d'emploi du 21. */
+  const surColline = () => actif === null && m.vue().hf > 0.5 && !fini(PREMIER) && aUneConsigne(PREMIER);
+  bEmploi.addEventListener('click', () => {
+    const j = actif ?? (surColline() ? PREMIER : null);
+    if (j === null) return;
+    m.sfx.start(); m.sfx.tick(); relireConsigne(j, m.calme);
+  });
+  m.crochets.image = (dt, t) => {
+    const colline = surColline();
+    bEmploi.hidden = !!document.getElementById('plaque') || !(colline || (actif !== null && !bReculer.hidden && aUneConsigne(actif)));
+    bEmploi.classList.toggle('colline', colline);
+    for (const f of images) f(dt, t);
+  };
   const reculer = () => {
     if (actif === null || entree || verrouille()) return;
     const ep = episodes.get(actif)!;

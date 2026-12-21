@@ -89,4 +89,7 @@ body.gros-plan #titre { opacity: 0; transition: opacity .4s; }
 #emploi:active { transform: scale(.88); }
 #emploi[hidden] { display: none; }
 #emploi:focus-visible { outline: 4px solid var(--flamme); outline-offset: 3px; }
-@media (max-width: 820px), (max-aspect-ratio: 85/100) { #emploi { left: auto; bottom: auto; top: max(66px, calc(env(safe-area-inset-top) + 66px)); right: max(10px, env(safe-area-inset-right)); width: 46px; height: 46px; } }
+/* sur la colline, le titre tient le coin bas-gauche : le « ? » monte au-dessus de la cloche */
+#emploi.colline { left: auto; right: max(18px, env(safe-area-inset-right)); bottom: max(96px, calc(env(safe-area-inset-bottom) + 96px)); }
+@media (max-width: 820px), (max-aspect-ratio: 85/100) { #emploi.colline { top: max(14px, calc(env(safe-area-inset-top) + 14px)); bottom: auto; }
+  #emploi { left: auto; bottom: auto; top: max(66px, calc(env(safe-area-inset-top) + 66px)); right: max(10px, env(safe-area-inset-right)); width: 46px; height: 46px; } }

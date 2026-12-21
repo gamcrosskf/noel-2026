@@ -7,7 +7,7 @@ import { glowSprite } from '@/monde/fx';
 import { pawTexture } from '@/monde/textures2';
 import type { Contexte, Episode } from '@/episodes/types';
 import { ICONES, PATTE } from './icones';
-import { plaque } from '../commun/plaque';
+import { enregistrerConsigne, plaque } from '../commun/plaque';
 import { aides } from '../commun/ui';
 import { annuler, contredite, gagne, INDICES, NOMS, presser, prochain, suiteValide, TAILLE } from './regles';
 
@@ -305,10 +305,12 @@ function monter(ctx: Contexte): void {
   afficher();
 
   // ── mode d'emploi
+  const CONSIGNE = ['La nuit ne se déplie pas sans sa gardienne.', 'Bella a fait cinq visites avant de s’asseoir là. Refais sa tournée.'];
+  enregistrerConsigne(21, 'Pli 1', CONSIGNE);
   const emploi = (neige: boolean) =>
     plaque({
       titre: 'Pli 1', bouton: 'C’est parti', neige, calme: m.calme,
-      lignes: ['La nuit ne se déplie pas sans sa gardienne.', 'Bella a fait cinq visites avant de s’asseoir là. Refais sa tournée.'],
+      lignes: CONSIGNE,
       souffle: () => {
         m.sfx.start();
         const t = performance.now();

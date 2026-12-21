@@ -84,6 +84,13 @@ await pc.click('#plaque .planchette');
 await pause(1200);
 verifier('étape 1 enregistrée', (await partie(pc)).etape === 1);
 await capture(pc, '03-colline');
+verifier('« ? » visible sur la colline', (await pc.locator('#emploi.colline:not([hidden])').count()) === 1);
+await pc.click('#emploi');
+await pause(900);
+verifier('mode d’emploi du 21 relu', await pc.evaluate(() => { const t = document.getElementById('plaque')?.innerText ?? ''; return t.includes('Refais sa tournée') && t.includes('Compris'); }));
+await capture(pc, '03b-colline-emploi');
+await pc.click('#plaque .planchette');
+await pause(1000);
 
 await visiterALaSouris(pc, 3);
 let d = (await partie(pc)).donnees ?? {};
